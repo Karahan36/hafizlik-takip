@@ -1,0 +1,16 @@
+const {chromium,devices}=require('playwright'),A=require('assert');const S='/tmp/claude-0/s/544554899789/scratchpad/';(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['Pixel 7'],timezoneId:'Europe/Istanbul',serviceWorkers:'block',acceptDownloads:true}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.addInitScript(()=>{window.kayit=[];window.Telefon={kaydet:(v,a,t)=>kayit.push([a,v]),paylas:t=>kayit.push(['pay',t])}});
+await p.goto('file://'+S+'apk/assets/index.html');await p.waitForSelector('#login');const login=async e=>{await p.fill('[name=eposta]',e);await p.fill('[name=sifre]','12345678');await p.click('#login button');await p.waitForSelector('nav')};await login('yonetici@ornek.tr');
+const D=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('hafizlik-v2'))),w=()=>p.waitForTimeout(150),nav=g=>p.click(`nav [data-page=${g}]`);
+// import: windows-1254, duplicates, unknown course, comma/formula
+const enc=t=>Buffer.from([...t].map(ch=>({'ı':0xfd,'İ':0xdd,'ş':0xfe,'Ş':0xde,'ğ':0xf0,'Ğ':0xd0}[ch]??ch.charCodeAt(0))));
+await nav('ogr');await p.setInputFiles('#ogrCsv',{name:'l.csv',mimeType:'text/csv',buffer:enc('Ad soyad;İlçe;Kurs\r\nAyşe YILDIZ;Adalar;Heybeliada Erkek\r\nAyşe YILDIZ;Adalar;HEYBELİADA ERKEK\r\n=1+1;Yok;Yok\r\n<img src=x onerror=alert(1)>;Fatih;Yok\r\n\r\n')});await w();
+let d=await D();A.deepEqual(d.students.slice(1).map(s=>[s.ad,s.ilce,s.kurs]),[['Ayşe YILDIZ','Adalar','HEYBELİADA ERKEK'],['=1+1','',''],['<img src=x onerror=alert(1)>','','']]);A.equal(await p.locator('main img').count(),0);console.log('ok import:',await p.locator('#msg').textContent());
+// edit name
+await p.selectOption('#sel','2');await p.fill('#ata [name=ad]','Ayşe "Nur" YILDIZ');await p.click('#ata button');await w();d=await D();A.equal(d.students[1].ad,'Ayşe "Nur" YILDIZ');A.equal(d.students[1].kurs,'HEYBELİADA ERKEK');console.log('ok name');
+// edit lesson
+await nav('ozet');await p.selectOption('#bak','1');await p.click('[data-duz="1"]');await p.fill('#duzF [name=puan]','75');await p.fill('#duzF [name=not]','=not; "x"');await p.screenshot({path:S+'v1.png'});await p.click('#duzF .p');await w();d=await D();A.equal(d.ezber[0].puan,75);A.equal(await p.locator('#duzF').count(),0);console.log('ok edit');
+await p.click('[data-act=paylas]');await nav('ayar');await p.screenshot({path:S+'v2.png',fullPage:true});for(const t of ['ogrenci','ezber','devam'])await p.click(`[data-aktar=${t}]`);await p.waitForTimeout(300);
+const k=await p.evaluate(()=>kayit);const by=n=>Buffer.from(k.find(x=>x[0].startsWith(n))[1],'base64').toString();console.log(k[0][1]);A(by('ogrenciler').startsWith('\ufeffAd soyad;'));A(by('ogrenciler').includes("'=1+1;"));A(by('ogrenciler').includes('"Ayşe ""Nur"" YILDIZ"'));A(by('ezber').includes(`"'=not; ""x"""`));A.equal(by('devam').split('\r\n').length,1);console.log('ok export');
+await p.click('[data-act=out]');await login('veli@ornek.tr');await p.waitForTimeout(100);A.equal(await p.locator('[data-duz],[data-del]').count(),0);await nav('ayar');A.equal(await p.locator('[data-aktar]').count(),0);console.log('ok parent has no edit/export');
+A.deepEqual(errs,[]);await b.close();console.log('ALL PASS')})().catch(e=>{console.log('FAIL',e);process.exit(1)})
