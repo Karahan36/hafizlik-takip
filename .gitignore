@@ -2,3 +2,5 @@
 *.pdf
 *.p12
 *.apk
+!surum.json
+!hafizlik-takip.apk
