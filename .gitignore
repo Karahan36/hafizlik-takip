@@ -3,4 +3,5 @@
 *.p12
 *.apk
 !surum.json
+!sayfa.json
 !hafizlik-takip.apk

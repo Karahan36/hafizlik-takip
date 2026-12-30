@@ -14,6 +14,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> secim;
     private byte[] bekleyen;
+    private volatile int calisan;
+    private final Runnable vazgec = new Runnable() { public void run() { geriDon(); }};
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -41,8 +43,18 @@ public class MainActivity extends Activity {
         Guncelleme.planla(this);
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
-        web.loadUrl("file:///android_asset/index.html");
+        ac();
     }
+
+    /** Opens the newest page. A page that is new here must report that it is ready, otherwise the previous one returns. */
+    private void ac() {
+        web.removeCallbacks(vazgec);
+        calisan = Sayfa.sec(this);
+        if (!Sayfa.denenmis(this, calisan)) web.postDelayed(vazgec, 25000);
+        web.loadUrl(Sayfa.url(this, calisan));
+    }
+
+    private void geriDon() { Sayfa.boz(this, calisan); ac(); }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); }
 
@@ -66,9 +78,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onStart() {
         super.onStart();
-        Guncelleme.bak(this, new Guncelleme.Sonuc() { public void bitti(final String ad) {
+        Guncelleme.bak(this, calisan, new Guncelleme.Sonuc() { public void bitti(final String ad, final boolean sayfa) {
             if (ad != null && !ad.isEmpty()) web.postDelayed(new Runnable() { public void run() {
-                web.evaluateJavascript("window.yeniSurum&&yeniSurum('" + ad + "')", null);
+                web.evaluateJavascript("window.yeniSurum&&yeniSurum('" + ad + "'," + sayfa + ")", null);
             }}, 1500);
         }});
     }
@@ -76,13 +88,22 @@ public class MainActivity extends Activity {
     private void bildir(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
 
     private class Kopru {
+        @JavascriptInterface public void hazir(final boolean kayitVar) {
+            runOnUiThread(new Runnable() { public void run() {
+                web.removeCallbacks(vazgec);
+                if (!Sayfa.hazir(MainActivity.this, calisan, kayitVar)) geriDon();
+            }});
+        }
+        @JavascriptInterface public void yenile() {
+            runOnUiThread(new Runnable() { public void run() { ac(); }});
+        }
         @JavascriptInterface public void guncelle() {
             kur();
         }
         @JavascriptInterface public void denetle() {
-            Guncelleme.bak(MainActivity.this, new Guncelleme.Sonuc() { public void bitti(String ad) {
+            Guncelleme.bak(MainActivity.this, calisan, new Guncelleme.Sonuc() { public void bitti(String ad, boolean sayfa) {
                 js(ad == null ? "msg('Bakılamadı. İnternet bağlantınızı kontrol edin.')" : ad.isEmpty() ? "msg('En güncel sürümü kullanıyorsunuz.')"
-                        : "yeniSurum('" + ad + "');msg('Yeni sürüm hazır, üstteki düğmeye dokunun.')");
+                        : "yeniSurum('" + ad + "'," + sayfa + ");msg('Yeni sürüm hazır, üstteki düğmeye dokunun.')");
             }});
         }
         @JavascriptInterface public void paylasDosya(final String veri, final String ad, final String tur) {

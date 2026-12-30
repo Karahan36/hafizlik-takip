@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.1** (`sw.js` önbelleği `hafizlik-15`, Android versionCode 12)
+**Son sürüm: 2.2** (`sw.js` önbelleği `hafizlik-16`, Android versionCode 13, sayfa kodu 13)
 
 2.1 ile gelenler: Günün dersleri sayfası, veliye haftalık özet, tahmini bitiş tarihi (test: `t21.js`).
 
@@ -17,8 +17,16 @@
 4. `android/yap.sh` ile derle (`lib/a28.jar`: Maven'deki `org.robolectric:android-all:9-robolectric-4913185-2`), APK'yı ana klasöre kopyala. `android-23` platformu kurulamazsa `yap.sh` içindeki `J` için de `lib/a28.jar` kullanılabilir.
 5. `surum.json` içindeki `kod` ve `ad` değerlerini artır; uygulamadaki güncelleme düğmesi bunu okur.
 
+## Android'de kurulumsuz güncelleme (2.2'den beri)
+Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalayan anahtarla doğrular ve sayfayı yeniler; kurulum ekranı çıkmaz. Sayfa açılmazsa ya da kayıtları göremezse öncekine döner (`Sayfa.java`, testler: `SayfaTest.java`, `t22.js`).
+
+- **Yalnızca sayfa değiştiyse:** 1–3. adımlardan sonra (AndroidManifest hariç) `android/sayfa-imzala.sh KOD AD EN_AZ_APK` çalıştır (ör. `14 2.3 13`), oluşan iki dosyayı yayınla. `surum.json` ve APK aynı kalabilir.
+- **Java tarafı değiştiyse:** yeni APK ve `surum.json` ile 4–5. adımlar gerekir. Yeni sayfa eski APK'da çalışmıyorsa `EN_AZ_APK` değerini artır.
+- KOD ortak sayaçtır: hem APK versionCode hem sayfa kodu için hep bir sonraki sayı kullanılır.
+- Java testleri: `android/src` → `src/main/java`, `test/java` → `src/test/java` kopyalanır; `target/a.p12` ve `target/b.p12` keytool ile üretilir (şifre `deneme12`, ad `a`, RSA).
+
 ## Denenmeyi bekleyenler (gerçek telefon)
-- Android'de uygulama içinden güncelleme düğmesi ve bildirim (2.0 → 2.1 ile denenecek).
+- Android'de kurulumsuz sayfa güncellemesi (2.2'den sonraki ilk sürümde). APK güncelleme düğmesi 2.0 → 2.1'de gerçek telefonda çalıştı.
 - İki telefon arasında kayıt dosyası gönderip birleştirme.
 - iPhone'da kayıtların kapatıp açınca kalması.
 

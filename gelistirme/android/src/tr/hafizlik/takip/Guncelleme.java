@@ -15,8 +15,8 @@ public class Guncelleme extends JobService {
     static String INDIR = "https://karahan36.github.io/hafizlik-takip/hafizlik-takip.apk";
     private static final String KANAL = "guncelleme";
 
-    /** Newer version name, "" when up to date, null when it could not be checked. */
-    interface Sonuc { void bitti(String yeniAd); }
+    /** Newer version name, "" when up to date, null when it could not be checked. sayfa: already downloaded, only a reload is needed. */
+    interface Sonuc { void bitti(String yeniAd, boolean sayfa); }
     interface Durum { void yaz(String metin, boolean bitti); }
     private static final java.util.concurrent.atomic.AtomicBoolean SURUYOR = new java.util.concurrent.atomic.AtomicBoolean();
 
@@ -80,9 +80,13 @@ public class Guncelleme extends JobService {
                     new NotificationChannel(KANAL, "Güncellemeler", NotificationManager.IMPORTANCE_DEFAULT));
     }
 
-    /** Calls back on a worker thread with the newer version name, or null. */
-    static void bak(final Context c, final Sonuc sonuc) {
+    /** Calls back on a worker thread. calisan is the version now on screen, 0 when none is. */
+    static void bak(final Context c, final int calisan, final Sonuc sonuc) {
         new Thread(new Runnable() { public void run() {
+            boolean tamam = false;
+            try { Sayfa.indir(c); tamam = true; } catch (Exception e) { /* offline or not genuine: try again next time */ }
+            int en = Sayfa.enYeni(c);
+            if (calisan > 0 && en > calisan) { sonuc.bitti(Sayfa.ad(c, en), true); return; }
             String ad = null;
             HttpURLConnection b = null;
             try {
@@ -96,13 +100,13 @@ public class Guncelleme extends JobService {
                     InputStream g = b.getInputStream();
                     while (n < t.length && (k = g.read(t, n, t.length - n)) > 0) n += k;
                     JSONObject o = new JSONObject(new String(t, 0, n, "UTF-8"));
-                    int benim = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode;
+                    int benim = en;
                     String a = o.getString("ad");
                     ad = o.getInt("kod") > benim && a.matches("[0-9.]{1,12}") ? a : "";
                 }
             } catch (Exception e) { /* offline or unreadable: try again next time */ }
             finally { if (b != null) b.disconnect(); }
-            sonuc.bitti(ad);
+            sonuc.bitti("".equals(ad) && !tamam ? null : ad, false);
         }}).start();
     }
 
@@ -122,7 +126,7 @@ public class Guncelleme extends JobService {
     }
 
     @Override public boolean onStartJob(final JobParameters j) {
-        bak(this, new Sonuc() { public void bitti(String ad) {
+        bak(this, 0, new Sonuc() { public void bitti(String ad, boolean sayfa) {
             if (ad != null && !ad.isEmpty()) bildir(ad);
             jobFinished(j, false);
         }});
