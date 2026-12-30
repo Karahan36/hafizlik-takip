@@ -27,11 +27,13 @@ Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalaya
 - KOD ortak sayaçtır: hem APK versionCode hem sayfa kodu için hep bir sonraki sayı kullanılır.
 - Java testleri: `android/src` → `src/main/java`, `test/java` → `src/test/java` kopyalanır; `target/a.p12` ve `target/b.p12` keytool ile üretilir (şifre `deneme12`, ad `a`, RSA).
 
-## Denenmeyi bekleyenler (gerçek telefon)
-- Android'de kurulumsuz sayfa güncellemesi (2.2'den sonraki ilk sürümde). APK güncelleme düğmesi 2.0 → 2.1'de gerçek telefonda çalıştı.
-- İki telefon arasında kayıt dosyası gönderip birleştirme.
-- iPhone'da kayıtların kapatıp açınca kalması.
+## Araçlar (`arac/`)
+`S` geçici çalışma klasörüdür; içinde `t/`, `icon/`, `apk/assets/` ve depoya bağlı `srv/hafizlik` bulunmalı.
+- `S=... arac/hepsi.sh`: bütün tarayıcı testleri (`T="29 27"` ile yalnızca seçilenler).
+- `arac/ekran.js`: örnek verilerle ekran resimleri, üç ekran genişliği ve üç yazı boyunda taşma denetimi.
+- `S=... arac/yayin.sh DAL KOD`: imzayı doğrular, `main`e alır, canlı dosyaları karşılaştırır. Temiz çalışma ağacı ister.
 
+## Sürüm notları
 - 2.7 yedek bildirimi (`YedekHatirlat.java`): son yedekten 3 gün sonra 18.00'de, sonra iki günde bir. iPhone'da sunucusuz bildirim olmaz.
 
 - 2.8: yedek dosyası şifreli (PBKDF2 + AES-GCM; anahtar localStorage `-yedekAnahtar`, şifre saklanmaz, unutulursa dosya açılamaz). Yanlışlar dersin ilk kaydında `hata:{e,t,c}`. Deneme sınavı `sinav` kaydıdır, `puan` alanı vardır. HETS işaretleri yalnızca telefonda (`-hets`). 
@@ -39,5 +41,17 @@ Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalaya
 
 - 3.0: açılış “Bugün” (`bugunSayfa`), telefonda alt menü (`#alt`, `altta()`), öğrenci sayfası `page="ogr"` + `bak` + `oSek` (özet, ders, harita, sinav), hazır puan ve not düğmeleri, yazı boyu (`hafizlik-yazi`, `#app` zoom). PIN ve veli telefonu istenmedi.
 
+## Gerçek telefonda denenecekler
+- 3.0 görünümü: alt menü telefonun kendi tuşlarıyla çakışıyor mu, klavye açılınca gizleniyor mu.
+- 2.7 yedek bildirimi, 2.8 şifreli yedeği alıp yeniden yükleme, 2.9 şifreli veri aktarımı.
+- iPhone'da kayıtların kapatıp açınca kalması.
+
+## Kararlar
+- PIN ile giriş istenmedi. Veli telefon numarası saklanmayacak, WhatsApp'a doğrudan açma yapılmayacak.
+- Geçmiş tarihli “Dersi verdi” istenmedi; elle ders kaydı bu iş için yeterli.
+- Görünüşü çok değiştiren sürümlerde yayından önce ekran resmi gösterilir.
+
 ## Fikirler
-- Parmak izi veya yüz ile giriş (Android).
+- Kurum adı ve logo için yazılı izin sorulmalı.
+- Veli ve öğrenci hesaplarının sadeleştirilmesi (veriler telefonlar arasında paylaşılmıyor).
+- Toplu yoklamada açılır kutu yerine tek dokunuşlu düğmeler.
