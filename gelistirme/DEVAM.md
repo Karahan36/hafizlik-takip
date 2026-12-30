@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.8** (`sw.js` önbelleği `hafizlik-22`, sayfa kodu 19, en az APK 18; APK 2.7, versionCode 18)
+**Son sürüm: 2.9** (`sw.js` önbelleği `hafizlik-23`, sayfa kodu 20, en az APK 18; APK 2.7, versionCode 18)
 
 2.4: Haftalık değerlendirme yalnızca cumartesi açılır (elle ders kaydı 2.5'ten beri her gün açık), `db.hafta` koleksiyonu (test: `t24.js`).
 
@@ -34,7 +34,8 @@ Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalaya
 
 - 2.7 yedek bildirimi (`YedekHatirlat.java`): son yedekten 3 gün sonra 18.00'de, sonra iki günde bir. iPhone'da sunucusuz bildirim olmaz.
 
-- 2.8: yedek dosyası şifreli (PBKDF2 + AES-GCM; anahtar localStorage `-yedekAnahtar`, şifre saklanmaz, unutulursa dosya açılamaz). Yanlışlar dersin ilk kaydında `hata:{e,t,c}`. Deneme sınavı `sinav` kaydıdır, `puan` alanı vardır. HETS işaretleri yalnızca telefonda (`-hets`). “Veri aktarımı” dosyası hâlâ şifresizdir.
+- 2.8: yedek dosyası şifreli (PBKDF2 + AES-GCM; anahtar localStorage `-yedekAnahtar`, şifre saklanmaz, unutulursa dosya açılamaz). Yanlışlar dersin ilk kaydında `hata:{e,t,c}`. Deneme sınavı `sinav` kaydıdır, `puan` alanı vardır. HETS işaretleri yalnızca telefonda (`-hets`). 
+- 2.9: ders girilince yoklama “Geldi” olur (`gecmis[].dv`, geri alınca silinir). “Veri aktarımı” dosyası isteğe bağlı şifrelenir (`hafizlik-sifreli-paket`).
 
 ## Fikirler
 - Parmak izi veya yüz ile giriş (Android).

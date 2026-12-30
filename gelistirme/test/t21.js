@@ -20,7 +20,7 @@ await p.click('[data-gsec="2"]');A.equal(await kim(),'Ali');await der(60,'kaldi'
 await p.selectOption('#gK','1');A(await p.getByText('Liste tamam').count());console.log('ok günün dersleri');
 // haftalık özet
 await p.click('#menu');await p.waitForTimeout(400);await p.click('nav [data-page=rapor]');await p.click('[data-hafta="3"]');A(/Yeniden/.test(await p.locator('[data-hafta="3"]').textContent()));const m=(await p.evaluate(()=>G))[0];console.log(m);
-A(m.includes('(24.12 – 30.12.2026)'));A(m.includes('Yeni ezber s. 100, Haslama s. 101, puan 90 (2. dönüş, 4. cüz. güzel)'));A(!m.includes('puan 10'));A(/Geldi 1 gün, Gelmedi 1 gün \(\S+ 29\.12\)/.test(m));A(m.includes('Yaklaşan sınav: 05.01.2027'));A(!/undefined|NaN/.test(m));A((await p.evaluate(()=>haftaMetni(db.students.find(s=>s.id===4)))).includes('Bu hafta ders kaydı yok.'));
+A(m.includes('(24.12 – 30.12.2026)'));A(m.includes('Yeni ezber s. 100, Haslama s. 101, puan 90 (2. dönüş, 4. cüz. güzel)'));A(!m.includes('puan 10'));A(/Geldi 2 gün, Gelmedi 1 gün \(\S+ 29\.12\)/.test(m));A(m.includes('Yaklaşan sınav: 05.01.2027'));A(!/undefined|NaN/.test(m));A((await p.evaluate(()=>haftaMetni(db.students.find(s=>s.id===4)))).includes('Bu hafta ders kaydı yok.'));
 await p.screenshot({path:'gun2.png',fullPage:true});A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 // öğrenci ve veli hesabı bu sayfayı açamaz
 await p.evaluate(()=>{me=db.users.find(u=>u.rol==='veli');page='gunders';render()});A.equal(await p.locator('#plan').count(),0);A.equal(await p.locator('nav [data-page=gunders]').count(),0);A.deepEqual(errs,[]);await b.close();console.log('ALL PASS')})().catch(e=>{console.log('FAIL',e);process.exit(1)})
