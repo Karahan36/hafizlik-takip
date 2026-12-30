@@ -2,6 +2,8 @@
 
 **Son sürüm: 2.4** (`sw.js` önbelleği `hafizlik-18`, sayfa kodu 15; APK 2.2, versionCode 13)
 
+2.4: Ezber değerlendirme kartı yalnızca cumartesi açılır, `db.hafta` koleksiyonu (test: `t24.js`).
+
 2.1 ile gelenler: Günün dersleri sayfası, veliye haftalık özet, tahmini bitiş tarihi (test: `t21.js`).
 
 ## Dosyalar
