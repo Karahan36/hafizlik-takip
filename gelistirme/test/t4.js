@@ -25,9 +25,9 @@ await p.selectOption('[data-bag]','1');await p.click('[data-ok]');await w();d=aw
 await reg('Yeni Kişi','y@x.tr');await p.screenshot({path:'/tmp/claude-0/s/544554899789/scratchpad/onay.png'});await p.click('[data-ok]');await w();A.equal((await D()).students.length,2);ok('new student');
 await nav('ayar');await p.fill('#sifreF [name=sifre]','12345678');await p.click('#sifreF button');await w();A(await p.getByText('Deneme şifresi kullanılamaz').count());
 await p.fill('#sifreF [name=sifre]','yeniSifre99');await p.click('#sifreF button');await w();
-const [dl]=await Promise.all([p.waitForEvent('download'),p.click('[data-act=backup]')]);await dl.saveAs('/tmp/claude-0/s/544554899789/scratchpad/y.json');
+await p.evaluate(async()=>yedekAnahtarYaz(await yedekTuret('denemesifre',new Uint8Array(16),1000)));const [dl]=await Promise.all([p.waitForEvent('download'),p.click('[data-act=backup]')]);await dl.saveAs('/tmp/claude-0/s/544554899789/scratchpad/y.json');
 await p.click('[data-act=clear]');await w();console.log(dlg);A.equal((await D()).students.length,0);
-await p.setInputFiles('#load','/tmp/claude-0/s/544554899789/scratchpad/y.json');await p.waitForSelector('#login');A.equal((await D()).students.length,2);ok('backup restore');
+await p.setInputFiles('#load','/tmp/claude-0/s/544554899789/scratchpad/y.json');await p.fill('#yukF [name=sifre]','denemesifre');await p.click('#yukF .p');await p.waitForSelector('#login');A.equal((await D()).students.length,2);ok('backup restore');
 A.equal(await p.getByText('Deneme: yonetici').count(),0);await p.reload();await p.waitForSelector('#login');ok('hint gone, logged out stays out');
 await login('m@x.tr','abcdefgh');A(await p.locator('nav').count());A.equal(await p.locator('[data-del]').count(),0);ok('student view');
 A.deepEqual(errs,[]);await b.close();console.log('ALL PASS')})().catch(e=>{console.log('FAIL',e);process.exit(1)})

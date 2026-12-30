@@ -9,6 +9,6 @@ const cdp=await c.newCDPSession(p);console.log('manifest errors',JSON.stringify(
 await c.setOffline(true);await p.reload();await p.waitForSelector('#login');console.log('ok offline');
 await p.fill('[name=eposta]','yonetici@ornek.tr');await p.fill('[name=sifre]','12345678');await p.click('#login button');await p.waitForSelector('nav');
 for(const g of ['ogr','hoca','kurs','ders','yoklama','sinav','onay','ayar','ozet']){await p.click(`nav [data-page=${g}]`);const w=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);A(w[0]<=w[1],g+w)}
-await p.selectOption('#bak','1');await p.click('[data-act=pdf]');await p.click('nav [data-page=ayar]');await p.click('.card [data-act=backup]');await p.waitForTimeout(200);console.log('shared',await p.evaluate(()=>shared));
+await p.selectOption('#bak','1');await p.click('[data-act=pdf]');await p.click('nav [data-page=ayar]');await p.evaluate(async()=>yedekAnahtarYaz(await yedekTuret('denemesifre',new Uint8Array(16),1000)));await p.click('.card [data-act=backup]');await p.waitForTimeout(200);console.log('shared',await p.evaluate(()=>shared));
 await p.click('nav [data-page=ders]');await p.selectOption('#sel','1');await p.screenshot({path:S+'ios2.png'});
 await p.click('nav [data-page=ayar]');await p.screenshot({path:S+'ios3.png'});A.deepEqual(errs,[]);await b.close();console.log('ALL PASS')})().catch(e=>{console.log('FAIL',e);process.exit(1)})
