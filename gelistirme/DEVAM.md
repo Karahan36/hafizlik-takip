@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.3** (`sw.js` önbelleği `hafizlik-17`, sayfa kodu 14; APK 2.2, versionCode 13)
+**Son sürüm: 2.4** (`sw.js` önbelleği `hafizlik-18`, sayfa kodu 15; APK 2.2, versionCode 13)
 
 2.1 ile gelenler: Günün dersleri sayfası, veliye haftalık özet, tahmini bitiş tarihi (test: `t21.js`).
 
