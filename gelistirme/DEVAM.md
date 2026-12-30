@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.6** (`sw.js` önbelleği `hafizlik-20`, sayfa kodu 17; APK 2.2, versionCode 13)
+**Son sürüm: 2.7** (`sw.js` önbelleği `hafizlik-21`, sayfa kodu 18, en az APK 18; APK 2.7, versionCode 18)
 
 2.4: Haftalık değerlendirme yalnızca cumartesi açılır (elle ders kaydı 2.5'ten beri her gün açık), `db.hafta` koleksiyonu (test: `t24.js`).
 
@@ -31,6 +31,8 @@ Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalaya
 - Android'de kurulumsuz sayfa güncellemesi (2.2'den sonraki ilk sürümde). APK güncelleme düğmesi 2.0 → 2.1'de gerçek telefonda çalıştı.
 - İki telefon arasında kayıt dosyası gönderip birleştirme.
 - iPhone'da kayıtların kapatıp açınca kalması.
+
+- 2.7 yedek bildirimi (`YedekHatirlat.java`): son yedekten 3 gün sonra 18.00'de, sonra iki günde bir. iPhone'da sunucusuz bildirim olmaz.
 
 ## Fikirler
 - Yanlış türleri (tecvid, mahreç, takılma) ve en çok yanlış yapılan sayfalar.

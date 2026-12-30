@@ -61,6 +61,10 @@ public class MainActivity extends Activity {
     /** Tapping the notification starts the update once the page is ready. */
     @Override protected void onResume() {
         super.onResume();
+        if (getIntent().getBooleanExtra("yedek", false)) {
+            getIntent().removeExtra("yedek");
+            web.postDelayed(new Runnable() { public void run() { js("window.yedekAc&&yedekAc()"); }}, 1500);
+        }
         if (!getIntent().getBooleanExtra("guncelle", false)) return;
         getIntent().removeExtra("guncelle");
         web.postDelayed(new Runnable() { public void run() { kur(); }}, 2000);
@@ -94,6 +98,7 @@ public class MainActivity extends Activity {
                 if (!Sayfa.hazir(MainActivity.this, calisan, kayitVar)) geriDon();
             }});
         }
+        @JavascriptInterface public void yedekDurum(double zaman) { YedekHatirlat.durum(MainActivity.this, (long) zaman); }
         @JavascriptInterface public void yenile() {
             runOnUiThread(new Runnable() { public void run() { ac(); }});
         }
