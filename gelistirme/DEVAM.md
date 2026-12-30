@@ -2,8 +2,6 @@
 
 **Son sürüm: 2.1** (`sw.js` önbelleği `hafizlik-15`, Android versionCode 12)
 
-**2.1 Android APK'sı henüz yayınlanmadı:** kaynak hazır, imza anahtarı bekleniyor. İmzalanınca `hafizlik-takip.apk` değiştirilir ve **aynı anda** `surum.json` `{"kod":12,"ad":"2.1"}` yapılır. Önce `surum.json` değişirse telefonlar olmayan sürümü indirmeye çalışır.
-
 2.1 ile gelenler: Günün dersleri sayfası, veliye haftalık özet, tahmini bitiş tarihi (test: `t21.js`).
 
 ## Dosyalar
@@ -20,7 +18,7 @@
 5. `surum.json` içindeki `kod` ve `ad` değerlerini artır; uygulamadaki güncelleme düğmesi bunu okur.
 
 ## Denenmeyi bekleyenler (gerçek telefon)
-- Android'de uygulama içinden güncelleme düğmesi ve bildirim (2.0'dan sonraki ilk sürümde).
+- Android'de uygulama içinden güncelleme düğmesi ve bildirim (2.0 → 2.1 ile denenecek).
 - İki telefon arasında kayıt dosyası gönderip birleştirme.
 - iPhone'da kayıtların kapatıp açınca kalması.
 
