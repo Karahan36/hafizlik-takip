@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.5** (`sw.js` önbelleği `hafizlik-19`, sayfa kodu 16; APK 2.2, versionCode 13)
+**Son sürüm: 2.6** (`sw.js` önbelleği `hafizlik-20`, sayfa kodu 17; APK 2.2, versionCode 13)
 
 2.4: Haftalık değerlendirme yalnızca cumartesi açılır (elle ders kaydı 2.5'ten beri her gün açık), `db.hafta` koleksiyonu (test: `t24.js`).
 
