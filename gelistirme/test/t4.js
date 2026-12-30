@@ -11,10 +11,10 @@ await p.fill('#plan [name=puan]','20');await p.press('#plan [name=puan]','Enter'
 await pass('gecti');await pass('gecti');A.equal((await D()).students[0].cuz,3);
 await p.click('[data-act=geri]');await w();let d=await D();A.equal(d.students[0].cuz,2);A.equal(d.ezber.length,2);ok('undo');
 await pass('kaldi');A((await D()).students[0].tekrar);await p.click('[data-act=geri]');await w();d=await D();A(!d.students[0].tekrar&&d.students[0].cuz===2);ok('undo repeat');
-await pass('gecti');await nav('ozet');await p.selectOption('#bak','1');
+await pass('gecti');await p.evaluate(i=>{sel=bak=i;oSek='ders';page='ogr';duz=null;render()},1);
 await p.click('[data-del=ezber][data-id="2"]');await w();A.equal((await D()).ezber.length,3);ok('older blocked');
 for(const i of [3,2,1]){await p.click(`[data-del=ezber][data-id="${i}"]`);await w()}
-d=await D();A.equal(d.ezber.length,0);A.equal(d.students[0].donus,undefined);A.equal(await p.locator('.pages i.f').count(),0);ok('delete clears map');
+d=await D();A.equal(d.ezber.length,0);A.equal(d.students[0].donus,undefined);await p.click('[data-sek=harita]');A.equal(await p.locator('.pages i.f').count(),0);ok('delete clears map');
 // 3-part lesson at end of a round
 await nav('ders');await p.selectOption('#sel','1');await p.click('summary');await p.fill('#konumF [name=donus]','3');await p.fill('#konumF [name=cuz]','29');await p.click('#konumF button');await w();
 await pass('gecti');await pass('gecti');d=await D();A.equal(d.ezber.length,4);A.equal(d.students[0].donus,4);await p.click('[data-act=geri]');await w();await p.click('[data-act=geri]');await w();d=await D();A.equal(d.ezber.length,0);A.deepEqual([d.students[0].donus,d.students[0].cuz],[3,29]);ok('multi-part undo');

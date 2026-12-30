@@ -1,6 +1,6 @@
 # Kaldığımız yer
 
-**Son sürüm: 2.9** (`sw.js` önbelleği `hafizlik-23`, sayfa kodu 20, en az APK 18; APK 2.7, versionCode 18)
+**Son sürüm: 3.0** (`sw.js` önbelleği `hafizlik-24`, sayfa kodu 21, en az APK 18; APK 2.7, versionCode 18)
 
 2.4: Haftalık değerlendirme yalnızca cumartesi açılır (elle ders kaydı 2.5'ten beri her gün açık), `db.hafta` koleksiyonu (test: `t24.js`).
 
@@ -36,6 +36,8 @@ Uygulama `sayfa.json` + `sayfa.html` dosyalarını indirir, uygulamayı imzalaya
 
 - 2.8: yedek dosyası şifreli (PBKDF2 + AES-GCM; anahtar localStorage `-yedekAnahtar`, şifre saklanmaz, unutulursa dosya açılamaz). Yanlışlar dersin ilk kaydında `hata:{e,t,c}`. Deneme sınavı `sinav` kaydıdır, `puan` alanı vardır. HETS işaretleri yalnızca telefonda (`-hets`). 
 - 2.9: ders girilince yoklama “Geldi” olur (`gecmis[].dv`, geri alınca silinir). “Veri aktarımı” dosyası isteğe bağlı şifrelenir (`hafizlik-sifreli-paket`).
+
+- 3.0: açılış “Bugün” (`bugunSayfa`), telefonda alt menü (`#alt`, `altta()`), öğrenci sayfası `page="ogr"` + `bak` + `oSek` (özet, ders, harita, sinav), hazır puan ve not düğmeleri, yazı boyu (`hafizlik-yazi`, `#app` zoom). PIN ve veli telefonu istenmedi.
 
 ## Fikirler
 - Parmak izi veya yüz ile giriş (Android).
